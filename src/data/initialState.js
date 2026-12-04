@@ -2,8 +2,8 @@
 export const initialState = {
   user: {
     id: 1,
-    name: "Alex Morgan",
-    email: "alex@twiga.com",
+    name: "Ritha IRAGENA",
+    email: "ritha@twiga.com",
   },
 
   theme: "light",
