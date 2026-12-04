@@ -1,30 +1,34 @@
 import { createSlice, createSelector } from "@reduxjs/toolkit";
 import { timerStopped } from "./timerSlice";
+import { loggedOut } from "./authSlice";
+import { initialState } from "../data/initialState";
 
 const sessionsSlice = createSlice({
   name: "sessions",
-  initialState: [],
+  initialState: initialState.sessions,
   reducers: {},
   extraReducers: (builder) => {
-    builder.addCase(timerStopped, (state, action) => {
-      const { startedAt, subjectId, stoppedAt } = action.payload;
+    builder
+      .addCase(timerStopped, (state, action) => {
+        const { startedAt, subjectId, stoppedAt } = action.payload;
 
-      if (startedAt == null || subjectId == null) return;
+        if (startedAt == null || subjectId == null) return;
 
-      const duration = Math.floor(
-        (stoppedAt - startedAt) / 60000
-      );
+        const duration = Math.floor(
+          (stoppedAt - startedAt) / 60000
+        );
 
-      if (duration > 0) {
-        state.push({
-          id: String(startedAt),
-          subjectId,
-          startedAt,
-          stoppedAt,
-          duration,
-        });
-      }
-    });
+        if (duration > 0) {
+          state.push({
+            id: String(startedAt),
+            subjectId,
+            startedAt,
+            stoppedAt,
+            duration,
+          });
+        }
+      })
+      .addCase(loggedOut, () => initialState.sessions);
   },
 });
 

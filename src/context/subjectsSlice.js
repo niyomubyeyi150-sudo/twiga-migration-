@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { initialState } from "../data/initialState";
+import { loggedOut } from "./authSlice";
 
 const subjectsSlice = createSlice({
   name: "subjects",
@@ -8,6 +9,9 @@ const subjectsSlice = createSlice({
     subjectAdded(state, action) {
       state.push(action.payload);
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(loggedOut, () => initialState.subjects);
   },
 });
 
